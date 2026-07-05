@@ -1,0 +1,161 @@
+%% Master CV - Prathikkshaa R
+%% Comprehensive overview of all competencies, experience, and achievements.
+%% Use as a master reference when tailoring role-specific CVs (cv/main_<company>.tex).
+%%
+%% Compile with: lualatex main_example.tex
+%% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% Force first/last name AND section headings to render in moderncv blue (color1).
+\renewcommand*{\firstnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
+\renewcommand*{\lastnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={Prathikkshaa R - CV},
+    pdfpagemode=FullScreen,
+}
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
+
+% personal data
+\name{Prathikkshaa}{R}
+\address{Coimbatore, Tamil Nadu, India}{}{}
+% [[PHONE]] / [[EMAIL]] are substituted from profile.secret.json at generation time (real values never committed)
+\phone[mobile]{[[PHONE]]}
+\email{[[EMAIL]]}
+\extrainfo{\href{https://github.com/Prathikkshaa}{GitHub} $\cdot$ \href{https://www.linkedin.com/in/prathikkshaapr/}{LinkedIn} $\cdot$ \href{https://portfolio-ten-sable-16.vercel.app/}{Portfolio} $\cdot$ \href{https://medium.com/@Prathikkshaa}{Medium}}
+
+\begin{document}
+
+\makecvtitle
+
+% ============================================================
+%     PROFILE STATEMENT  (tailor per role in main_<company>.tex)
+% ============================================================
+
+\vspace{6pt}
+\small{Analytics builder with a dual background in AI/ML (B.Tech) and business analytics (MBA, HR \& Analytics). Ships end to end --- from raw data through models to deployed dashboards --- using Python, SQL, Power BI, and AI-assisted workflows. At Kovai.co, led an org-wide attrition research initiative adopted as leadership policy, built recruitment automation, and represented the company at the Tamil Nadu Global Startup Summit. Strongest in people/HR analytics and BI, with a track record of shipping real, decision-driving artifacts.}
+
+% ============================================================
+%     CORE COMPETENCIES
+% ============================================================
+
+\section{Core Competencies}
+\vspace{1pt}
+\begin{itemize}
+
+\item \textbf{Analytics \& Engineering}: Python, SQL, Power BI (advanced DAX), Tableau, Excel, Git, scikit-learn, XGBoost, SHAP
+
+\item \textbf{People \& Data Analytics}: attrition \& retention modeling, survival analysis, workforce intelligence dashboards, predictive analytics
+
+\item \textbf{Finance \& Investment Analytics}: financial-statement modeling, ratio \& DuPont analysis, portfolio risk (Sharpe, Sortino), Monte Carlo simulation
+
+\item \textbf{AI \& Workflow Tooling}: Claude Code, Gemini, GitHub Copilot, Cursor, N8N, Power Automate, Streamlit
+
+\item \textbf{Product \& Systems}: PRD/spec development, prioritization frameworks, roadmapping, A/B experimentation
+
+\end{itemize}
+
+% ============================================================
+%     PROFESSIONAL EXPERIENCE
+% ============================================================
+
+\section{Professional Experience}
+\vspace{3pt}
+\begin{itemize}
+
+\item{\cventry{2025--2026}{Talent Acquisition \& Strategy Intern}{Kovai.co}{Coimbatore, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item Led an org-wide attrition research initiative; presented findings to leadership that drove multiple policy decisions, including a company-wide no-meeting-day.
+    \item Designed recruitment automation workflows (N8N, Power Automate) and built pipeline dashboards and hiring analytics for stakeholder decisions.
+    \item Built and governed a zero-to-one TA knowledge system in Document360 across 8+ documentation domains.
+    \item Represented Kovai.co at the Tamil Nadu Global Startup Summit (founder-facing); engagement produced two enterprise customer outcomes.
+    \item Contributed to 30+ hires across 8 functions; screened 1,000+ profiles; coordinated 300+ interviews and 20+ campus drives.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\item{\cventry{2023}{Machine Learning Intern}{MyBean Info Tech}{India}{}{\vspace{1pt}
+\begin{itemize}
+    \item Built a CNN facial-emotion detection system end to end (OpenCV, Dlib; FER2013; 92\% accuracy).
+    \item Benchmarked alternative classifiers, documenting performance tradeoffs for evidence-based architecture decisions.
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     SELECTED PROJECTS
+% ============================================================
+
+\section{Selected Projects}
+\vspace{1pt}
+\begin{itemize}
+\item \textbf{Workforce Attrition Intelligence}: attrition prediction (ROC-AUC 0.81) and Cox survival model (concordance 0.89) on IBM HR data; per-employee SHAP dashboard; 7-page insights report.
+\item \textbf{Corporate Finance \& Investment Analytics}: three-statement model, DuPont/ratio engine, variance bridge; 12-asset Monte Carlo portfolio (~5,000 sims: Sharpe/Sortino/drawdown); notebook + Power BI star schema.
+\item \textbf{SaaS Customer Health Intelligence}: SHAP-explained churn/expansion models (AUC 0.79/0.78) on 1,800 simulated SaaS accounts; benchmarked vs Datadog/HubSpot filings.
+\item \textbf{TalentVector}: recruiter-facing semantic resume--JD matching engine (sentence-transformer embeddings + optional Gemini Flash layer); deployed on Streamlit Cloud.
+\end{itemize}
+
+% ============================================================
+%     EDUCATION
+% ============================================================
+
+\section{Education}
+\vspace{1pt}
+\begin{itemize}
+
+\item{\cventry{2024--2026}{MBA, HR \& Analytics (CGPA 8.73)}{Sri Krishna College of Engineering and Technology}{Coimbatore, India}{}{\vspace{1pt}
+Vice President, MBA Student Association.
+}}
+
+\vspace{3pt}
+
+\item{\cventry{2020--2024}{B.Tech, Artificial Intelligence \& Machine Learning (CGPA 8.9, Distinction)}{Hindusthan College of Engineering and Technology}{Coimbatore, India}{}{\vspace{1pt}
+Machine learning, deep learning, computer vision, NLP.
+}}
+
+\end{itemize}
+
+% ============================================================
+%     PATENT & CERTIFICATIONS
+% ============================================================
+
+\section{Patent \& Certifications}
+\vspace{1pt}
+\begin{itemize}
+\item \textbf{Patent}: LEARN-UP: AI-Native Gamified Learning Platform (Application No. 202441042008A) --- led team of 4 from idea to TN Govt grant to filing.
+\item \textbf{Certifications}: AI in HR Management (NPTEL, 2025); Predictive Project Management (PMI, 2024); Power BI Job Simulation (PwC via Forage); Data Analytics \& Visualization (Accenture via Forage); Data Visualization (IBM).
+\end{itemize}
+
+% ============================================================
+%     HONORS AND AWARDS
+% ============================================================
+
+\section{Honors and Awards}
+\vspace{1pt}
+\begin{itemize}
+\item{\textbf{First Place}, AI in Aerospace Paper Presentation --- SNS College of Technology.}
+\item{\textbf{Guest Speaker}, ``AI Impact on Societal Change'' --- HICET'26.}
+\end{itemize}
+
+% ============================================================
+%     REFERENCES
+% ============================================================
+
+\section{References}
+\vspace{1pt}
+\begin{itemize}
+\item{Available upon request.}
+\end{itemize}
+
+\end{document}
