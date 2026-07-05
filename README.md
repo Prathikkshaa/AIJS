@@ -1,234 +1,102 @@
 <p align="center">
-  <img src="claude_animation.gif" alt="Claude Job Search Assistant" width="200">
+  <img src="claude_animation.gif" alt="AI Job Search Assistant" width="180">
 </p>
 
-# AI Job Search
+<h1 align="center">AIJS — AI Job Search Assistant</h1>
 
-An AI-powered job application framework built on [Claude Code](https://claude.com/claude-code). Fork it, fill in your profile, and let Claude evaluate job postings, tailor your CV, write cover letters, and prepare you for interviews.
+<p align="center">
+  A <a href="https://claude.com/claude-code">Claude Code</a>–driven job-search assistant that finds real roles, scores them against a real profile, and drafts tailored, human-sounding applications — customized for the Indian market.
+</p>
+
+---
 
 ## What this is
 
-A structured workflow that turns Claude Code into a full-stack job application assistant. This fork is **customized for Prathikkshaa R and the Indian market** — four target tracks (People/HR Analytics, HR-Tech/Product, Founder's Office/BizOps, Data/BI) across Coimbatore, Chennai, Bengaluru, and remote. Discovery runs through the country-agnostic LinkedIn CLI plus a company-career-page watch-list; the original Danish job-board scrapers have been removed.
+AIJS turns Claude Code into an end-to-end job-search workflow: **discover → score → tailor → apply**. You run a command in your terminal; Claude searches live job listings, ranks them by genuine fit, and — when you pick one — writes a CV and cover letter tailored to that posting, grounded only in your real experience.
+
+This is a personal fork, customized for **Prathikkshaa R** ([LinkedIn](https://www.linkedin.com/in/prathikkshaapr/) · [GitHub](https://github.com/Prathikkshaa) · [Portfolio](https://portfolio-ten-sable-16.vercel.app/) · [Medium](https://medium.com/@Prathikkshaa)) and the Indian market. It's built on [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) (MIT) — the original ships Danish job-board scrapers; this fork replaces them with an India-wide LinkedIn engine and company-career-page monitoring.
+
+## Who it's tuned for
+
+Four target tracks, searched together and ranked by where the candidate is most competitive, across **Coimbatore / Chennai / Bengaluru / Remote** (remote *and* hybrid), at **entry / junior / associate / analyst** level:
+
+1. **People / HR Analytics** — the strongest, most differentiated track.
+2. **HR-Tech / Product** — analyst or associate-PM roles at recruiting-tech / HR-SaaS companies.
+3. **Founder's Office / BizOps / Strategy** — startup roles for a generalist who wants scope to think.
+4. **Data Analyst / BI** — the high-volume backup net.
+
+Senior/lead/manager+ roles aren't hidden — they're surfaced but tagged `[STRETCH]` and ranked below in-band roles.
+
+## How it works
 
 ```
-/setup          /scrape              /apply <url>
-  |                |                     |
-  v                v                     v
-Fill in        Search job           Evaluate fit
-your profile   portals              Score & recommend
-  |                |                     |
-  v                v                     v
-Profile        Present matches      Draft CV + Cover Letter
-files ready    with fit ratings     (LaTeX, tailored)
-                   |                     |
-                   v                     v
-               Pick a match         Reviewer agent critiques
-               -> /apply            -> Revise -> Final output
+/scrape                     /apply <url>                      /outreach <url>
+   |                            |                                  |
+   v                            v                                  v
+LinkedIn (all tracks ×      Score fit (5 dimensions),         Personalized, low-volume
+cities + remote/hybrid) +   then draft a tailored CV +        outreach: posting contact,
+company career pages         cover letter, review, compile     LinkedIn DM, referral path
+   |                         & verify the PDF                      |
+   v                            |                                  v
+Ranked, deduped,               v                              You send it — never a
+tagged matches             Human-sounding, truthful,          scraped-email blast
+                           ATS-friendly application
 ```
 
-The framework encodes career guidance best practices, including structured evaluation criteria, forward-looking cover letter framing, and optional salary benchmarking.
+### Commands
+| Command | What it does |
+|---|---|
+| `/scrape [focus]` | Search + rank new roles. Focus by track (`people analytics`), city (`bengaluru`), or `startup` / `broad`. |
+| `/apply <url or text>` | Evaluate fit, then draft + review + compile a tailored CV and cover letter. |
+| `/outreach <url or text>` | Draft safe, personalized outreach (LinkedIn message, posting contact, referral). |
+| `/setup [--section x]` | Build or refine the candidate profile. |
+| `/expand` | Enrich the profile from linked GitHub / portfolio / Medium. |
+| `/upskill [url]` | Skill-gap analysis and a learning plan. |
 
-## Prerequisites
+## The rules it follows
 
-- [Claude Code](https://claude.com/claude-code) (CLI)
-- Python 3.10+
-- [Bun](https://bun.sh) (for the LinkedIn job-search CLI; install with `npm install -g bun` if you don't have it)
-- LaTeX distribution with `lualatex` and `xelatex`: [TeX Live](https://tug.org/texlive/) or [MiKTeX](https://miktex.org/). The CV compiles with `lualatex` (pdflatex often fails on modern MiKTeX installs with `fontawesome5` font-expansion errors); the cover letter compiles with `xelatex` because `cover.cls` requires `fontspec`.
+- **Never fabricate.** It reframes and re-emphasizes real experience to match a posting, but never invents skills, metrics, titles, or domains. Every claim must survive the "could you explain this in an interview without backtracking?" test.
+- **Reads human, not AI-generated.** A banned-words list (delve, leverage, spearhead, passionate…), anti-tell structural rules, and a read-aloud gate every document must pass. This is the #1 quality check.
+- **India / early-career norms.** ATS-friendly, no photo, 1–2 pages, English.
+- **Honest fit scoring.** Five weighted dimensions (skills, experience, behavioral, career alignment, location) with gaps flagged, not hidden.
+
+## Privacy
+
+Personal contact details are **never committed**. Tracked files use `[[PHONE]]` / `[[EMAIL]]` tokens; the real values live only in a local, gitignored `profile.secret.json`. The workflow substitutes them into generated CVs/cover letters (also gitignored) at draft time. To run this yourself, copy `profile.secret.example.json` → `profile.secret.json` and fill it in.
 
 ## Quick start
 
-### 1. Install bun (if needed)
-
-The LinkedIn search CLI runs on [bun](https://bun.sh). It has zero package dependencies, so there's nothing to `bun install` — you just need the `bun` runtime available:
-
 ```bash
-npm install -g bun        # or: curl -fsSL https://bun.sh/install | bash
-bun --version             # confirm it's on PATH
+# 1. Prerequisites
+npm install -g bun          # runs the LinkedIn search CLI (zero deps)
+#   + Claude Code, and a LaTeX distribution (MiKTeX) for the PDF step of /apply
+
+# 2. Clone
+git clone https://github.com/Prathikkshaa/AIJS.git
+cd AIJS
+
+# 3. Add your local secret (never committed)
+cp profile.secret.example.json profile.secret.json   # then edit it
+
+# 4. Smoke-test the search engine (no Claude Code needed)
+cd .agents
+bun run skills/linkedin-search/cli/src/cli.ts search -q "people analytics" -l "Bengaluru, Karnataka, India" --format table
+cd ..
+
+# 5. Run the real thing
+claude          # then, inside Claude Code:
+#   /scrape people analytics
+#   /apply <a job URL or pasted posting>
 ```
 
-### 2. (Already done for this fork) Profile is populated
+See [SETUP.md](SETUP.md) for the full guide.
 
-This fork is pre-configured for **Prathikkshaa R** — profile, four tracks, India search config, and CV template are already filled in. To refine the behavioral profile, interview STAR examples, or search config, run `/setup` or `/setup --section search` inside Claude Code. To start over for a different person, use `/reset` then `/setup`.
+## Notes & limits
 
-### 3. Search for jobs
+- The LinkedIn search uses public `jobs-guest` endpoints — **personal use only**, keep volume low (LinkedIn ToS).
+- Applications are never auto-submitted; you review and send everything yourself.
+- `/outreach` does **not** scrape or bulk-email HR contacts — it drafts personalized, human-sent messages through legitimate channels.
 
-```bash
-/scrape                    # balanced default: People-Analytics + Data/BI + Founder's-Office, all cities + remote
-/scrape people analytics   # focus one track
-/scrape bengaluru          # focus one city
-/scrape broad              # every track × every location
-```
+## Credits & license
 
-This searches LinkedIn (all four tracks × Coimbatore / Chennai / Bengaluru / Remote) plus the company career-page watch-list, deduplicates, and presents matches ranked by fit and tagged by track and city/mode. Pick a match to run `/apply` on it directly.
-
-### 4. Apply to a job
-
-```bash
-/apply https://www.linkedin.com/jobs/view/4431059597
-```
-
-If the URL can't be fetched (some job portals block automated access), you can paste the job description directly instead:
-
-```bash
-/apply <paste the full job description here>
-```
-
-This runs the full workflow: evaluate fit, draft CV + cover letter, review with a second agent, revise, and present the final output.
-
-## Other commands
-
-`/setup`, `/scrape`, and `/apply` form the core workflow. Two more commands extend it once your profile is in place:
-
-- **`/expand`** enriches your profile by scanning public sources you've already linked in it (GitHub repos, portfolio site, Kaggle, Google Scholar) and looking up syllabi for named courses and certifications. Discovered competencies are added to your profile with a source tag. Useful right after `/setup` to surface skills that documents alone don't make explicit.
-- **`/upskill`** analyzes the gap between your profile and your tracked job postings (or a single posting via `/upskill <URL>`). Produces a prioritized heatmap of skill gaps and a learning plan with web-searched study resources and time estimates. Useful for career planning between applications.
-
-`/reset` is also available, see [Starting over](#starting-over) below.
-
-## File structure
-
-```
-ai-job-search/
-├── CLAUDE.md                          # Main candidate profile + workflow rules
-├── .claude/
-│   ├── commands/
-│   │   ├── apply.md                   # /apply workflow (drafter-reviewer)
-│   │   ├── setup.md                   # /setup onboarding (documents folder, CV import, or interview)
-│   │   ├── expand.md                  # /expand competency enrichment from documents and online presence
-│   │   └── reset.md                   # /reset wipe profile data or documents folder
-│   ├── skills/
-│   │   ├── job-application-assistant/  # Core application skill
-│   │   │   ├── SKILL.md               # Skill definition
-│   │   │   ├── 01-candidate-profile.md # Your education, experience, skills
-│   │   │   ├── 02-behavioral-profile.md# PI/DISC/personality assessment
-│   │   │   ├── 03-writing-style.md    # Tone, structure, do's and don'ts
-│   │   │   ├── 04-job-evaluation.md   # Scoring framework for job fit
-│   │   │   ├── 05-cv-templates.md     # LaTeX CV structure + tailoring rules
-│   │   │   ├── 06-cover-letter-templates.md # LaTeX cover letter templates
-│   │   │   └── 07-interview-prep.md   # STAR examples + interview framework
-│   │   ├── job-scraper/               # Job search orchestration
-│   │   └── upskill/                   # /upskill skill gap analysis and learning plan
-│   └── settings.local.json            # Claude Code permissions
-├── .agents/skills/                    # Job portal CLI tools
-│   └── linkedin-search/               # LinkedIn public jobs API (country-agnostic; India)
-├── cv/
-│   └── main_example.tex               # moderncv LaTeX template
-├── cover_letters/
-│   ├── cover.cls                      # Custom cover letter LaTeX class
-│   └── OpenFonts/                     # Lato + Raleway fonts
-├── documents/                         # Career source materials for /setup Path A and /expand
-│   ├── README.md                      # Folder layout instructions
-│   ├── cv/                            # Master CV (PDF or .tex)
-│   ├── linkedin/                      # LinkedIn profile export (PDF)
-│   ├── diplomas/                      # Degree certificates and transcripts
-│   ├── references/                    # Reference letters
-│   └── applications/                  # Past application records (<company>_<role>/)
-├── salary_lookup.py                   # Salary benchmarking tool (BYO data)
-├── tools/
-│   ├── convert_salary_excel.py        # Convert salary Excel to JSON
-│   └── README_SALARY_TOOL.md          # Salary tool setup instructions
-├── job_scraper/                       # Scraper state (seen jobs, results)
-├── upskill/                           # /upskill report output (markdown reports per run)
-├── job_search_tracker.csv             # Application tracking spreadsheet
-└── SETUP.md                           # Detailed setup guide
-```
-
-## How `/apply` works
-
-The `/apply` command runs a **drafter-reviewer workflow** with mandatory PDF compilation:
-
-1. **Parse** the job posting (URL or text)
-2. **Evaluate fit** against your profile (skills, experience, culture, location, career alignment)
-3. **Draft** a tailored CV and cover letter in LaTeX
-4. **Spawn a reviewer agent** that researches the company and critiques the drafts
-5. **Revise** based on the reviewer's feedback
-6. **Compile and inspect** both PDFs: lualatex for the CV, xelatex for the cover letter. Claude reads the rendered pages and iterates on the LaTeX until the CV is exactly 2 pages with no orphaned entry titles, and the cover letter is exactly 1 page with the signature visible and fonts consistent.
-7. **Present** the final output with a verification checklist
-
-All claims in the CV and cover letter are verified against your actual profile. The system never fabricates skills or experience.
-
-### What makes this workflow different
-
-- **PDF verification loop.** Most LaTeX-resume templates produce "looks fine in the .tex" output that breaks in the PDF: job titles orphan to the next page, cover letters spill onto page 2, bullet fonts silently fall back to the body font. The `/apply` command compiles and visually inspects every PDF and applies targeted fixes (`\needspace`, `\enlargethispage`, font-matching wrappers for list items) until the layout is clean. This runs automatically on every application.
-- **Relevance-weighted CV cutting.** When a CV overflows 2 pages, the workflow does not cut mechanically from the "oldest" section. It scores each candidate line by (a) relevance to the target posting, (b) uniqueness in the document, and (c) whether the cover letter depends on it, and cuts the lowest-total-score line first. An older-role bullet that hits posting keywords survives ahead of a recent-role bullet that does not.
-- **Drafter-reviewer separation.** The drafter writes; a second Claude agent, spawned with a fresh context, researches the company and critiques the drafts. The drafter then revises. This catches missed keywords, weak framing, and generic language that a single pass often leaves in.
-- **Token-efficient reviewer dispatch.** The reviewer agent receives drafts inline rather than re-reading them, and the verification checklist runs once at the end of the workflow rather than being duplicated by both agents. Note: the new compile-and-inspect step in Step 5 spends some of those savings on PDF rendering and layout iteration — the workflow trades some end-to-end token cost for a real reduction in broken PDFs reaching the user.
-
-## Customization
-
-### Which files to edit manually
-
-If you prefer editing files directly instead of using `/setup`:
-
-| File | What to change |
-|------|---------------|
-| `CLAUDE.md` | Your full profile (name, education, experience, skills, goals) |
-| `01-candidate-profile.md` | Structured version of your CV data |
-| `02-behavioral-profile.md` | Your behavioral assessment or self-assessment |
-| `04-job-evaluation.md` | Skill match areas, career goals, motivation filters |
-| `05-cv-templates.md` | Profile statement templates for different role types |
-| `07-interview-prep.md` | Your STAR examples from actual experience |
-| `search-queries.md` | Job search queries for your skills and location |
-
-### Updating your search queries
-
-As your priorities evolve, you can reconfigure just the job search without re-running the full profile setup:
-
-```
-/setup --section search
-```
-
-This re-runs the search configuration interview: which roles to target, which skills to search for, which locations, and which portals. It also suggests role types you may not have considered based on your profile.
-
-### LaTeX templates
-
-The CV uses [moderncv](https://ctan.org/pkg/moderncv) (banking style). The cover letter uses a custom `cover.cls` with Lato/Raleway fonts. You can replace these with your own templates; just update the guidance in `05-cv-templates.md` and `06-cover-letter-templates.md`.
-
-### Job search tools
-
-**This fork is customized for the Indian market.** The original Danish CLI tools (Jobindex, Jobnet, Jobdanmark, Jobbank) have been **removed**. Discovery now runs through **`linkedin-search`** — a country-agnostic skill on LinkedIn's public, unauthenticated `jobs-guest` endpoints, with **zero runtime dependencies** (runs with just `bun`), which takes the location as an explicit flag and covers every Indian city and remote out of the box. It is intended for **personal use only** — automated access is against LinkedIn's Terms of Service, so keep volume low. See `.agents/skills/linkedin-search/SKILL.md`.
-
-Search configuration lives in `.claude/skills/job-scraper/search-queries.md` (four tracks × Coimbatore / Chennai / Bengaluru / Remote) and the company-career-page watch-list in `.claude/skills/job-scraper/target-companies.md`. To add another Indian job board (e.g. a Naukri or Instahyre scraper), build a new skill under `.agents/skills/` following the `linkedin-search` structure.
-
-### Salary benchmarking
-
-The salary tool works with any salary data you provide (union statistics, Glassdoor exports, personal research, etc.). See `tools/README_SALARY_TOOL.md` for the expected format and setup. If you don't have salary data, the salary step is simply skipped.
-
-### Starting over
-
-To wipe your profile data and start fresh:
-
-```
-/reset profile    # clears skill files, preserves framework rules
-/reset documents  # deletes files from documents/ folder
-/reset all        # both
-```
-
-`/reset` shows exactly what will be deleted and requires you to type `RESET` to confirm. Nothing is deleted until you do.
-
-## Tips for better results
-
-### Profile depth matters
-
-The single biggest factor in output quality is how much detail you put into your profile. A thin profile produces generic applications; a detailed one enables genuinely tailored results.
-
-- **Role descriptions:** Don't just list job titles. Describe what you actually did in each position: specific projects, tools used, responsibilities, and measurable achievements. The more material you provide, the more precisely the system can reframe your experience for different roles.
-- **Skills in context:** Instead of listing "Python" or "project management," describe how and where you applied them. "Built ML pipelines for customer churn prediction in Python using scikit-learn" gives the system far more to work with than "Python, machine learning."
-- **All onboarding paths work:** Whether you point `/setup` at your `documents/` folder, paste a single CV, or walk through the interview, the principle is the same: richer input produces sharper output.
-
-### Career path discovery
-
-The framework supports two distinct modes of job searching:
-
-- **Explicit targeting:** You know which roles or sectors you want. The system helps refine and prioritize based on fit.
-- **Latent opportunity discovery:** By analyzing your full history (not just job titles, but the actual work you did), the system can surface career paths you haven't considered. Transferable skills that map to unexpected industries, patterns in what you enjoyed or excelled at, or emerging roles that combine your domain expertise with new technology.
-
-To get the most from this, invest time during `/setup` in describing not just your experience, but what energized you, what drained you, and what you'd want more of. This context directly shapes how the system evaluates fit and which roles it surfaces during `/scrape`.
-
-## Acknowledgements
-
-- [Mikkel Krogholm](https://github.com/mikkelkrogsholm) ([skills repo](https://github.com/mikkelkrogsholm/skills)) for the job search CLI skills
-- Built with [Claude Code](https://claude.com/claude-code) by [Anthropic](https://anthropic.com)
-
-## License
-
-MIT
+Built on [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search). Customized with [Claude Code](https://claude.com/claude-code). MIT — see [LICENSE](LICENSE).
