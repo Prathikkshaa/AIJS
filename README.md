@@ -53,6 +53,18 @@ tagged matches             Human-sounding, truthful,          scraped-email blas
 | `/expand` | Enrich the profile from linked GitHub / portfolio / Medium. |
 | `/upskill [url]` | Skill-gap analysis and a learning plan. |
 
+### Dashboard (optional visual companion)
+
+A local web UI in [`dashboard/`](dashboard) — a browser view over the same workflow: a job browser (import the JSON from `/scrape`), a kanban application tracker, a profile editor, and a side-by-side CV/cover-letter PDF preview.
+
+**Nothing you enter in it ever leaves your browser.** It's a static Next.js app with no backend — all data (jobs, tracker, profile) lives in `localStorage`, and PDFs are loaded from local files via the browser's file picker, never uploaded. That's what makes it safe to deploy publicly like a portfolio site: the *code* is public, your *data* isn't.
+
+```bash
+cd dashboard
+npm install
+npm run dev      # http://localhost:3000
+```
+
 ## The rules it follows
 
 - **Never fabricate.** It reframes and re-emphasizes real experience to match a posting, but never invents skills, metrics, titles, or domains. Every claim must survive the "could you explain this in an interview without backtracking?" test.

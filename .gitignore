@@ -20,6 +20,7 @@ venv/
 
 # Personal data (never commit these)
 profile.secret.json
+contacts.local.md
 salary_data.json
 job_scraper/seen_jobs.json
 job_scraper/*.md
@@ -71,3 +72,4 @@ upskill/*.md
 .agents/**/node_modules/
 .agents/**/*.log
 .agents/usage/
+
