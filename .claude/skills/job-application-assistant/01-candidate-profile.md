@@ -29,8 +29,14 @@ Coimbatore · B2B SaaS (Document360, BizTalk360)
 - Designed **automation workflows** (N8N, Power Automate) to cut manual recruitment effort and improve operational visibility.
 - Produced recruitment reports, pipeline dashboards, and hiring analytics for data-informed stakeholder decisions.
 - Built and governed a **zero-to-one TA knowledge system** in Document360 spanning 8+ documentation domains (SOPs, workflows, playbooks, evaluation frameworks).
-- **Represented Kovai.co at the Tamil Nadu Global Startup Summit** in a founder-facing capacity; engagement produced **two direct enterprise customer outcomes**.
+- **Represented Kovai.co at the Tamil Nadu Global Startup Summit** in a founder-facing capacity; engagement produced **3 direct enterprise customer outcomes** *(newer resumes say 3; original resume said 2 — confirm before quoting either in a new application)*.
 - Contributed to **30+ hires** across Sales, Engineering, Data Science, Product, Marketing, CS, Design, Leadership; screened **1,000+ profiles**, coordinated **300+ interviews**; partnered with 30+ colleges on **20+ campus drives**.
+- **HireIT (internal hackathon, Dec 2025):** cross-functional team with Engineering, Data Science, and a Product Manager; built an AI tool to cut down screening time. Wrote requirements, translated eng/DS needs against business needs. Shipped, ran internally for a while. **Placed 2nd of 13 teams.**
+
+### Data Analysis Intern — Cognifyz Technologies (Aug 2023 – Sep 2023)
+- Cleaned and preprocessed structured datasets (missing values, outliers, inconsistent formatting) using Python and SQL; built reproducible pipelines for decision-support reporting.
+- Ran exploratory data analysis to surface patterns/correlations across business datasets; descriptive + predictive techniques for forecasting and trend identification.
+- Built interactive Tableau dashboards translating analytical output into stakeholder-facing insight.
 
 ### Machine Learning Intern — MyBean Info Tech (Jan 2023 – Mar 2023)
 - Built a **CNN facial-emotion detection system** end-to-end (OpenCV, Dlib; FER2013; 92% accuracy).

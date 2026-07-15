@@ -40,6 +40,48 @@ business operations, founder's office), then `WebFetch`es only open, in-scope ro
 - **Early/growth startups (Series A–C)** — search "founder's office" + "business operations associate"
   broadly; these roles turn over fast and often post only on career pages or LinkedIn, not job boards.
 
+## India-based AI-agent / AI-native companies (fits your "AI-native builder" angle)
+Sourced from your own list. These build agentic/AI products directly — a natural fit given TalentVector,
+LEARN-UP, and your Claude Code-driven workflow habits. India-HQ'd or India-office ones first (most actionable):
+- **SuperAGI** (Bengaluru) — open-source agent platform.
+- **Haptik** (Mumbai) — CX/conversational agents; owned by Reliance Jio, real people-analytics/product need.
+- **Yellow.ai** (Bengaluru) — CX agents, sizeable India org.
+- **Uniphore** (Chennai) — enterprise AI/agent platform, home-region.
+- **Darwinbox, Eightfold AI** — already listed above; both genuinely "AI-native" too.
+
+*Global AI-agent companies from the same list* (Cognition/Devin, Adept, LangChain, Anthropic, OpenAI, Glean,
+Moveworks, Writer, Runway, Notion AI, ClickUp AI, Linear, Hex, Snowflake Cortex, Databricks, Zapier, and more) —
+almost all US/UK/EU-HQ'd with no confirmed India hiring or visa sponsorship for entry-level. Keep as an
+aspirational watch-list for remote roles, not a near-term target; re-check periodically for India-remote openings.
+
+## Large Indian company/startup pool — general sourcing net
+A broad pool of well-known Indian startups/scaleups across sectors, from your sourced list. Not all are
+analytics/HR/BizOps-heavy, but worth an occasional targeted search (people analytics / data analyst / product
+analyst / business operations) since they're large enough to run those functions:
+
+**Bengaluru-heavy:** Flipkart, Ola, Ola Electric, Razorpay, Swiggy, PhonePe, Sharechat, Meesho, Groww, Cult.fit,
+Unacademy, CRED, Vedantu, Porter, BlackBuck, Licious, Rapido, Cleartax, Prodigal, Digit Insurance, Tracxn,
+MoEngage, SigTuple, Ather Energy, Zerodha, Jupiter, PlaySimple Games, WinZO, Open, BigBasket, Urban Ladder,
+BlueStone, HealthifyMe, Dailyhunt, Wakefit, NoBroker, Zolve, CoinSwitch Kuber, MyGate, OKCredit, Smallcase,
+HomeLane, Jumbotail, Livspace, Hasura, Appsmith, Instawork (US/Bengaluru), Rippling (US/Bengaluru).
+
+**Chennai / Tamil Nadu:** Uniphore, Netmeds, WayCool Foods.
+
+**Gurgaon/Gurugram, Noida, Delhi NCR:** Paytm, Zomato, Cars24, Urban Company, Pine Labs, OfBusiness, Moglix,
+Shuttl, Innovaccer, Grey Orange, Delhivery, Pristyn Care, Policybazaar, EaseMyTrip, MakeMyTrip, Lenskart,
+Oyo Rooms, Rivigo, Zupee, Stanza Living, Zeeve.
+
+**Mumbai / Pune:** BrowserStack, FirstCry, Druva, Gupshup, Signzy, GoKwik, Pepper Content, CoinDCX, 1mg,
+Fashor, Grip, Rebel Foods, Pepperfry, Cogoport, WazirX, Turtlemint, Servify, WebEngage, Playerzpot,
+Country Delight, Shadowfax.
+
+**Other:** CarDekho (Jaipur), DeHaat (Patna), Mamaearth (Bengaluru), Udaan (Bengaluru), BYJU'S (Bengaluru),
+Capillary Technologies (Singapore/Bengaluru), Truecaller (Stockholm HQ, Bengaluru office).
+
+*Source note:* company-name/city/sector pulled from a sheet you shared; exact live careers-page URLs weren't
+transcribed (several were truncated in the source) — the scraper finds the current careers URL per company at
+run time via WebSearch instead of relying on a possibly-stale saved link.
+
 ---
 
 ## Adding a company

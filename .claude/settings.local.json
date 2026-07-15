@@ -5,7 +5,22 @@
       "Bash(python3:*)",
       "Bash(python:*)",
       "Bash(curl:*)",
-      "Bash(bun:*)"
+      "Bash(bun:*)",
+      "Bash(node -e ' *)",
+      "WebSearch",
+      "Bash(ls salary_lookup.py salary_data.json)",
+      "Bash(ls profile.secret.json)",
+      "Bash(ls cv/*.tex)",
+      "Bash(ls cover_letters/*.tex cover_letters/*.cls)",
+      "Bash(lualatex -interaction=nonstopmode main_scouto.tex)",
+      "Bash(echo \"CV exit: $?\")",
+      "Read(//tmp/**)",
+      "WebFetch(domain:scouto.com)",
+      "PowerShell($c = Get-Command lualatex,xelatex -ErrorAction SilentlyContinue; if\\($c\\){$c | Select-Object Name,Source} else {\"NOT FOUND on PATH\"}; Get-ChildItem \"$env:LOCALAPPDATA\\\\Programs\\\\MiKTeX\\\\miktex\\\\bin\\\\x64\\\\lualatex.exe\" -ErrorAction SilentlyContinue | Select-Object FullName)",
+      "PowerShell(Get-Command lualatex,xelatex,pdflatex,latex,tectonic -ErrorAction SilentlyContinue | Select-Object Name,Source; \"---MIKTEX CONSOLE---\"; Get-ChildItem \"$env:LOCALAPPDATA\\\\Programs\" -ErrorAction SilentlyContinue | Select-Object Name; \"---winget check---\"; \\(Get-Command winget -ErrorAction SilentlyContinue\\).Source)",
+      "PowerShell(winget install MiKTeX.MiKTeX --accept-package-agreements --accept-source-agreements --silent --disable-interactivity 2>&1)",
+      "Bash(rm -f main_scouto.tex main_gsk.tex main_arthan.tex main_scouto.pdf main_gsk.pdf main_arthan.pdf)",
+      "Bash(ls *.tex)"
     ]
   }
 }

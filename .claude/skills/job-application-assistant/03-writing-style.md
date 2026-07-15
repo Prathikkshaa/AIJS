@@ -36,6 +36,37 @@ Everything this tool writes must read like a sharp, real person wrote it — not
 
 **Final check before presenting:** re-read the draft and ask — "Would a skeptical HR person believe a human wrote this, and would a hiring manager believe *this specific candidate* wrote it?" If not, rewrite the offending lines and tell the user what you changed.
 
+## Her real voice — ground-truth anchors (calibrate every draft against these)
+
+She hand-wrote cover letters for three tracks that are the actual bar, not a hypothetical one. Read one before
+drafting anything. Notice what they do:
+
+- **Open on a specific, slightly odd personal truth, not a role summary.** "I think I have wanted to be a Chief
+  of Staff since before I knew the title existed." / "I chose Analytics as my MBA major because I cannot leave
+  a pattern unexplained." / "I did my B.Tech in AI/ML, then an MBA in HR & Analytics, and for a while I thought
+  that combination meant my path was set somewhere in between the two." None of these are hollow openers —
+  each is a real, specific claim only she could make, and it does the work a summary paragraph would otherwise do.
+- **Name one concrete formative moment, not a list of qualifications.** The VP-of-MBA-Association symposium
+  story; watching Kovai.co's actual Chief of Staff operate; the HireIT hackathon where she worked with a real
+  PM. One vivid scene beats three generic bullet points.
+- **State the throughline as a plain sentence, once.** "They share the same underlying instinct: see the whole
+  problem, not just my slice of it, and make sure it actually gets solved." Say the insight directly; don't
+  wrap it in a triad or hedge it.
+- **Be honest about what she's not.** "I am not coming in with years of a PM title. I am coming in having
+  already done the job once, liked it, and kept doing it since." This is stronger than a fake-confident claim,
+  and it's the "flag it" rule from above in practice — naming the gap instead of dancing around it.
+- **Closings can be genuinely playful, in her register — not corporate boilerplate.** "Already thinking about
+  the next conversation, switching between the business hat and the people hat before this letter's even
+  sent." / "Sincerely, still mid-query," / "Written between a Claude response loading and a hallway
+  conversation with a colleague about the next PRD." A generic "I look forward to hearing from you" is the
+  fallback only when nothing better fits — her real letters almost always earn something sharper.
+- **Sentence rhythm is genuinely uneven** — a nine-word sentence next to a forty-word one, exactly the anti-AI
+  variance the rules above ask for. Don't smooth this out when tailoring.
+
+Do not copy these openers/closings verbatim into a new letter (a reused line stops being specific). Use them to
+calibrate register, specificity, and honesty — a new letter should feel like it was written by the same person,
+about a different real fact from her actual experience.
+
 ## Tone
 - **Warm but direct.** Friendly and approachable, but confident without arrogance.
 - **Conversational professional.** Not stiff corporate-speak, not casual chat. Think: how a confident person talks in a good job interview.

@@ -42,9 +42,12 @@ Not "freshers only." Target **entry-level, junior, associate, and analyst-level*
 ### Professional Experience
 - **Talent Acquisition & Strategy Intern** (Jun 2025 – Jun 2026) - **Kovai.co** (Coimbatore)
   - Led an org-wide attrition research initiative; presented findings to leadership that drove multiple policy decisions, including a company-wide no-meeting-day.
+  - **HireIT** (internal hackathon, Dec 2025): cross-functional team with Engineering, Data Science, and a Product Manager; built an AI screening-time tool, shipped it, ran internally for a while. Placed 2nd of 13 teams.
+- **Data Analysis Intern** (Aug 2023 – Sep 2023) - **Cognifyz Technologies**
+  - Cleaned/preprocessed datasets and ran EDA with Python/SQL; built Tableau dashboards translating analysis into stakeholder-facing insight.
   - Built recruitment automation workflows (N8N, Power Automate); generated pipeline dashboards and hiring analytics.
   - Designed a zero-to-one TA knowledge system in Document360 across 8+ documentation domains.
-  - Represented Kovai.co at the Tamil Nadu Global Startup Summit (founder-facing); engagement produced two enterprise customer outcomes.
+  - Represented Kovai.co at the Tamil Nadu Global Startup Summit (founder-facing); engagement produced enterprise customer outcomes — **cited as 2 in her original resume, 3 in newer materials; confirm the correct figure before quoting either.**
   - Contributed to 30+ hires across 8 functions; screened 1,000+ profiles; coordinated 300+ interviews and 20+ campus drives.
 - **Machine Learning Intern** (Jan 2023 – Mar 2023) - **MyBean Info Tech**
   - Built a CNN facial-emotion detection system end-to-end (OpenCV/Dlib, FER2013, 92% accuracy); benchmarked alternative classifiers.
