@@ -4,6 +4,44 @@ You are orchestrating a two-agent job application workflow. The job posting is p
 
 Follow these steps **exactly in order**. Do not skip steps.
 
+---
+
+## ENGINE v2 — READ FIRST (overrides conflicting steps below)
+
+The resume is **not rewritten per role**. There is a canonical master and four truthful positioning
+variants in `cv/`. Tailoring the *resume* means **selecting the right variant**, never re-wording the
+candidate's experience, bullets, projects, or metrics.
+
+1. **Resume = pick a variant, do not author a new CV.** Choose by dominant hiring objective (see
+   `.claude/skills/job-scraper/fit-scoring.md` and `search-queries.md` tracks):
+   - `cv/variant_ai_consulting.tex` — AI / Applied AI, AI/Tech Consulting
+   - `cv/variant_data_ai.tex` — Data / Analytics / BI, applied ML
+   - `cv/variant_hr_people.tex` — HR / People Analytics
+   - `cv/variant_strategy_founders.tex` — Strategy / Founder's Office / BizOps
+   Master source of truth: `cv/master_prathikkshaa.tex`. The variants differ only in the positioning
+   summary; all facts are identical and verbatim from the master. **Do not edit variant experience.**
+   If a role sits between two tracks, pick the variant matching the dominant objective; do not spawn a
+   5th variant unless truly unavoidable.
+2. **Copy, don't mutate.** For each role, copy the chosen variant to the naming convention below and
+   compile. Never invent skills/metrics/tools; never insert unsupported keywords.
+3. **Cover letter is where role-specific tailoring lives** — one per role, 250–400 words, grounded in
+   real evidence (`ai-evidence.md`), no AI slop, no em-dashes, references Claude Code by name where AI
+   tooling is mentioned.
+4. **Naming convention (predictable):**
+   `cv/<Company>_<Role>_Resume.tex/.pdf` and `cover_letters/<Company>_<Role>_Cover_Letter.tex/.pdf`
+   (Company/Role in short PascalCase or snake, no `final_v7_latest` style names).
+5. **QA gate before marking READY:** truth check (every claim traces to the master/evidence) ·
+   JD-alignment · keyword coverage (only where truthful) · human-voice / no-AI-slop · formatting
+   (no orphaned sections, correct page count, working links, no placeholders) · resume+letter tell
+   the same story.
+6. **Never auto-submit.** Prepare the package; the candidate submits.
+
+Where steps below say "draft/author the CV" or "create `cv/main_<company>.tex`", interpret that as
+**select + copy the correct variant** under the naming convention above. Everything else (fit eval,
+reviewer critique of the cover letter, compile+inspect, verification) still applies.
+
+---
+
 **Token-efficiency rules for this workflow:**
 - Never re-Read a file whose contents are already in your context from an earlier step. If you read it in Step 1, it is still available in Step 2.
 - When dispatching the reviewer agent, pass draft content **inline in the agent prompt** rather than asking the agent to Read files you already have in memory.

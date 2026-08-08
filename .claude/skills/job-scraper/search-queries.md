@@ -1,117 +1,102 @@
-# Search Queries for Job Scraper — Prathikkshaa R (India)
+# Search Universe — Prathikkshaa R (Autonomous Job Intelligence Engine)
 
-<!-- Customized for the Indian market (Coimbatore / Chennai / Bengaluru + Remote), four tracks. -->
-<!-- Update this file directly, or re-run `/setup --section search`. -->
+Role names here are the **starting signal, not the boundary**. Use them to understand the work she
+is drawn to, then discover adjacent/emerging titles and judge each by the **JD + her profile**, not
+the title. Priority is AI-first (Tracks A & E), but every role is judged honestly via
+[fit-scoring.md](fit-scoring.md) against [ai-evidence.md](ai-evidence.md).
 
-## Primary search engine: LinkedIn CLI (works out of the box for India)
+## Engines
+1. **LinkedIn CLI** (from `.agents`) — primary breadth engine:
+   ```bash
+   cd .agents
+   bun run skills/linkedin-search/cli/src/cli.ts search -q "<query>" -l "<location>" --jobage 14 --limit 15 --format json
+   ```
+   Flags: `--remote remote|hybrid|onsite`, `--jobage`, `--limit`. Detail: `... detail <id> --format plain`.
+2. **Official career pages / ATS** via WebSearch + WebFetch — discover the employer's own posting and
+   prefer the **official application URL**. Search broadly (not only LinkedIn). For any aggregator
+   hit, try to locate the official Company→Careers→Job page; if none is accessible, keep the source
+   and mark `Official URL unavailable` (never invent one).
 
-All discovery runs through the country-agnostic `linkedin-search` CLI. It hits LinkedIn's
-public `jobs-guest` endpoints, no login, and takes the location as an explicit flag — so it
-covers every Indian city and remote. Run it from the `.agents` directory:
+Keep LinkedIn volume reasonable (personal use, ToS): sequential runs, `--limit`, back off on errors.
+Report **real** coverage counts only (see SKILL.md search summary) — never claim numbers not visited.
 
-```bash
-cd .agents
-bun run skills/linkedin-search/cli/src/cli.ts search -q "<query>" -l "<location>" --jobage 14 --format json
+## Locations (priority order — ranked, not filtered)
+India-Remote (accepts India) · Coimbatore (home) · Chennai · Bengaluru · other Indian cities (note
+relocation). Add `--remote remote` and `--remote hybrid` passes. Drop only foreign-remote roles that
+require residing abroad.
+
+## Track A — AI / Applied AI  *(top priority)*
+Reference titles (expand adjacently): AI Analyst · AI Associate · Applied AI Associate · AI Consultant ·
+Junior/Associate AI Consultant · AI Strategy Analyst/Associate · Generative AI Analyst/Associate ·
+GenAI Consultant · AI Solutions Associate/Consultant · AI Implementation Associate · AI Transformation
+Analyst/Associate · AI Business Analyst · AI Product Analyst · AI Operations / AI Automation Analyst ·
+LLM / RAG application roles accepting juniors · Prompt / AI-workflow roles.
+```
+-q "AI analyst"  -q "AI associate"  -q "generative AI analyst"  -q "AI product analyst"
+-q "AI automation"  -q "applied AI"  -q "AI business analyst"  -q "GenAI"
+```
+Exclude by JD (not title): Senior/Staff/Lead/Principal ML or AI Engineer, specialized research roles
+requiring substantial pro experience — unless the JD explicitly welcomes early-career.
+
+## Track E — AI Consulting / Technology Consulting  *(top priority, own family)*
+AI Consultant · Junior/Associate AI Consultant · AI Consulting Analyst · AI Advisory Analyst · AI
+Strategy/Transformation Consultant · GenAI Consultant/Advisory Analyst · AI Solutions Consultant/Analyst ·
+Technology Consultant / Consulting Analyst · Digital Transformation Consultant/Analyst · Data & AI
+Consultant / Consulting Analyst · Emerging Technology Consultant · Automation Consultant · AI
+Implementation Consultant · Associate Consultant (AI/data/automation/analytics/digital).
+```
+-q "AI consultant"  -q "technology consulting analyst"  -q "digital transformation analyst"
+-q "data and AI consultant"  -q "associate consultant"  -q "AI strategy consultant"
+```
+Do not reject a role for saying "consultant" — check the YOE. 0–2 yrs / fresh grad / MBA / analyst /
+associate = actively consider.
+
+## Track B — Data / Analytics / BI
+Data Analyst · Junior/Associate Data Analyst · Business Analyst · Analytics Analyst/Associate · BI
+Analyst · Product Analyst · Product Analytics Associate · Data & AI Analyst · Data Science Associate ·
+Junior Data Scientist (where realistic) · Decision Science Analyst · Strategy & Analytics Analyst ·
+Operations Analyst · Reporting & Analytics.
+```
+-q "data analyst"  -q "business analyst"  -q "product analyst"  -q "business intelligence analyst"
+-q "analytics associate"  -q "decision science analyst"
 ```
 
-Key flags: `-q` keywords, `-l` location (required), `--remote remote|hybrid|onsite`,
-`--jobage 1|7|14|30`, `--limit N`, `--format json|table|plain`. Fetch a full posting with
-`... detail <id> --format plain`.
-
-**Personal-use only** — keep volume low (LinkedIn ToS). Run tracks sequentially, not in a tight loop.
-
-## Locations (pass all of these per track)
-
-| Location flag | Notes |
-|---|---|
-| `"Coimbatore, Tamil Nadu, India"` | Home city — highest convenience |
-| `"Chennai, Tamil Nadu, India"` | Same state, easy relocation |
-| `"Bengaluru, Karnataka, India"` | Biggest analytics/startup market — highest role volume |
-| `"Remote"` | Add `--remote remote`; also try `--remote hybrid` on the three cities |
-
-No hard location preference — surface everything, but tag each result with its city/mode so ranking
-can note convenience. Remote and Bengaluru will produce the most volume; Coimbatore the least.
-
-## The four tracks (priority order for ranking, all are searched)
-
-### Track 1 — People / HR Analytics  *(strongest fit — rank highest)*
-Differentiated edge: TA + attrition-research-to-policy + HR-analytics MBA + people-analytics projects.
-
+## Track D — Strategy / Founder's Office / Business
+Founder's Office Associate/Analyst · Strategy Analyst/Associate · Business Strategy Analyst/Associate ·
+Business Operations Analyst/Associate · Chief of Staff Associate (genuinely junior) · Growth Analyst ·
+Growth Strategy Associate · Strategic/Special Projects Analyst · Corporate Strategy Analyst ·
+Management Consulting Analyst · Business Consulting Associate.
 ```
--q "people analytics"
--q "HR analyst"
--q "HR data analyst"
--q "workforce analytics"
--q "people analytics analyst"
--q "HR insights"
--q "talent analytics"
+-q "founder's office"  -q "strategy associate"  -q "business operations"  -q "growth analyst"
+-q "chief of staff"  -q "strategy and operations"
 ```
 
-### Track 2 — HR-Tech / Product  *(differentiated niche — rank high)*
-Recruiting-tech / HR-SaaS companies; analyst or associate-PM roles. TalentVector + LEARN-UP patent + PRD skills.
-
+## Track C — HR / People Analytics
+People Analytics · HR Analytics · People/HR Data Analyst · Workforce Analytics · HR Reporting &
+Analytics · People Insights · Talent Analytics · HRIS / HR Technology Analyst · People Operations
+Analytics · Organizational Analytics.
 ```
--q "product analyst"             # filter results to HR/recruiting/SaaS firms
--q "associate product manager"
--q "HR tech analyst"
--q "recruiting analyst"
--q "talent acquisition analyst"
--q "product operations analyst"
+-q "people analytics"  -q "HR analyst"  -q "HR data analyst"  -q "workforce analytics"
+-q "talent analytics"  -q "HR reporting analytics"
 ```
 
-### Track 3 — Data Analyst / BI  *(solid, high volume — the backup net)*
-Advanced Power BI/DAX, SQL, Python, real dashboards. Crowded field — domain projects (finance, SaaS) differentiate.
+## Classification (a role may hold multiple tracks)
+Tag each by responsibilities, not title: AI/Applied AI · AI Consulting · Data/Analytics · HR/People
+Analytics · Strategy/Founder's Office · Technology Consulting · Business Consulting · Product/Growth ·
+Other. Example: "AI Strategy Analyst" = AI/Applied AI + AI Consulting + Strategy.
 
-```
--q "data analyst"
--q "business analyst"
--q "business intelligence analyst"
--q "power bi analyst"
--q "analytics engineer"
--q "product analyst"
--q "reporting analyst"
-```
+## Prioritize employers with
+Active junior AI / AI-consulting hiring · analyst/associate/graduate/early-career programs · strong
+AI/data/consulting practices · India or remote-India roles · realistic interview probability. Do not
+burn the run on roles that obviously need 5+ years.
 
-### Track 4 — Founder's Office / BizOps / Strategy  *(high-value stretch)*
-Realistic fresher version of the "Chief of Staff" ask. Target STARTUPS. Zero-to-one systems + founder-facing rep.
+## Dedupe & freshness
+Dedupe by company + title + job-id + location + URL across LinkedIn/aggregators/official page → the
+**official employer posting wins**. Store all fetched in `seen_jobs.json`. Prefer recent postings;
+drop expired ones; if a date is missing, confirm the page is still active before including.
 
-```
--q "founder's office"
--q "business operations"
--q "strategy associate"
--q "strategy and operations"
--q "chief of staff"              # rare at fresher level; surface + filter for "associate/analyst"
--q "business operations analyst"
-```
-
-## Company career pages (highest-signal source — monitor directly)
-
-LinkedIn misses roles that only post to company career sites. Maintain a watch-list in
-`target-companies.md`. For each company, run a targeted `WebSearch`/`WebFetch` against its careers page:
-
-```
-site:<company-careers-domain> ("people analytics" OR "data analyst" OR "founder's office" OR "product analyst")
-"<Company>" careers ("HR analytics" OR "business operations") Bengaluru OR Chennai OR Remote
-```
-
-See `target-companies.md` for the seeded list and how to grow it.
-
-## Seniority band (applies to every track)
-
-Target **entry-level / junior / associate / analyst-level** roles — not senior. Two ways to bias searches:
-- Append seniority terms to queries where it helps: `-q "junior data analyst"`, `-q "associate product manager"`, `-q "people analytics associate"`, `-q "graduate analyst"`, `-q "analyst - HR"`.
-- When ranking results, **down-rank or flag** titles containing: senior, sr., lead, principal, staff, head, director, VP, "manager" (unless the posting body welcomes 0–2 yrs). Keep them visible but marked as a stretch, don't silently drop them.
-LinkedIn's `detail` output includes a "seniority" field — use it to confirm band before recommending `/apply`.
-
-## Date filter
-
-Default `--jobage 14`. Only surface open postings; drop anything with a passed deadline.
-If a posting's date is unknown, include it but flag "date unknown".
-
-## Focus runs
-
-`/scrape <focus>` narrows to one track or theme, e.g.:
-- `/scrape people analytics` → Track 1 queries only, all locations
-- `/scrape bengaluru` → all tracks, Bengaluru + Remote only
-- `/scrape startup` → Tracks 2 + 4, plus the `target-companies.md` startup watch-list
-- `/scrape broad` → every track × every location (highest volume, run sparingly)
+## Seniority band (all tracks)
+Target: internship-to-FT conversion · graduate/trainee · entry · junior · associate · analyst ·
+consultant/associate-consultant · 0–2 / 0–3 yrs · 1–2 yrs if fit is strong. Include 2–4 yrs only when
+the rest aligns strongly and the ask looks flexible. Avoid Senior/Lead/Principal/Staff/Manager/Head/
+Director and mandatory 5+ yrs — judged from the JD body, never the title.

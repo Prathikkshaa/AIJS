@@ -1,0 +1,181 @@
+%% Product Documentation - Autonomous Job Intelligence + Application Engine
+%% Compile: pdflatex product_documentation.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage[table]{xcolor}
+\definecolor{navy}{HTML}{1F3A5F}\definecolor{accent}{HTML}{2456A6}
+\definecolor{gray}{HTML}{555555}\definecolor{lb}{HTML}{EAF1FB}
+\definecolor{lg}{HTML}{E7F5EC}\definecolor{la}{HTML}{FBF3E2}
+\usepackage{titlesec}\usepackage{enumitem}\usepackage{booktabs}\usepackage{tabularx}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}[{\color{navy}\vspace{-4pt}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=2pt}
+\setlength{\parindent}{0pt}\pagestyle{plain}
+\tikzstyle{st}=[rectangle,rounded corners,draw=navy,fill=lb,text width=2.05cm,minimum height=1.05cm,align=center,inner sep=3pt,font=\scriptsize]
+\tikzstyle{ar}=[-{Stealth[length=2mm]},thick,navy]
+
+\begin{document}
+\begin{center}
+{\color{navy}\Huge\bfseries Autonomous Job Intelligence}\\[2pt]
+{\color{navy}\Large\bfseries + Application Engine}\\[6pt]
+{\color{gray}\large Product Documentation \quad\textbullet\quad v2.0}\\[2pt]
+{\color{gray}\small Built for Prathikkshaa R \quad\textbullet\quad 8 August 2026}
+\end{center}
+\vspace{4pt}
+
+\section{What it is}
+A decision engine for one person's job search. It discovers roles across the market, reads the actual
+job descriptions, judges honestly whether the candidate is a credible fit, picks the right way to
+position her, prepares a tailored resume and cover letter per role, quality-checks the package, and
+returns everything in one action-ready table. It is not a scraper. Two rules are absolute:
+\begin{itemize}
+\item \textbf{Truth only.} It never invents experience, skills, titles, employers, certifications,
+metrics, tools, or responsibilities. It makes real experience look relevant; it never manufactures relevance.
+\item \textbf{The candidate submits.} The engine prepares packages and stops. It never submits to an employer.
+\end{itemize}
+
+\section{The pipeline}
+\begin{center}
+\begin{tikzpicture}[node distance=0.32cm and 0.34cm]
+\node[st](d){\textbf{Discover}\\broad, AI-first};
+\node[st,right=of d](u){\textbf{Understand}\\the JD};
+\node[st,right=of u](c){\textbf{Classify}\\track(s)};
+\node[st,right=of c](e){\textbf{Eligibility}\\gate};
+\node[st,below=of e](f){\textbf{Fit score}\\+ label};
+\node[st,left=of f](ev){\textbf{Evidence}\\map};
+\node[st,left=of ev](v){\textbf{Variant}\\select};
+\node[st,left=of v](t){\textbf{Tailor +}\\cover letter};
+\node[st,below=of t](q){\textbf{QA}\\gate};
+\node[st,right=of q](tb){\textbf{Table}\\+ links};
+\node[st,right=of tb](tr){\textbf{Track +}\\learn};
+\draw[ar](d)--(u);\draw[ar](u)--(c);\draw[ar](c)--(e);\draw[ar](e)--(f);
+\draw[ar](f)--(ev);\draw[ar](ev)--(v);\draw[ar](v)--(t);\draw[ar](t)--(q);
+\draw[ar](q)--(tb);\draw[ar](tb)--(tr);
+\end{tikzpicture}
+\end{center}
+{\small Discover and Table are the human-visible ends; everything between is the judgment layer.}
+
+\subsection{Stage detail}
+\begin{itemize}
+\item \textbf{Discover} — LinkedIn CLI across the five tracks $\times$ locations, plus official career /
+ATS pages where reachable. Broad before selective; the official application URL is preferred.
+\item \textbf{Understand the JD} — extract what the employer wants the person to \textit{do}, not just keywords.
+\item \textbf{Classify} — tag one or more tracks by responsibilities, not title.
+\item \textbf{Eligibility gate} — separate hard blockers (mandatory 5+ yrs, restricted programs,
+foreign residence) from soft preferences. Three distinct YOE signals: not-mentioned $\neq$ not-required $\neq$ required.
+\item \textbf{Fit score} — 8-dimension weighted score for ranking, plus a REALISTIC / STRONG / STRETCH label.
+\item \textbf{Evidence map} — for each key requirement: Strong / Partial / Learnable / Material gap.
+The question is always ``do I lack the skill, or the evidence of it?'' Never convert a gap into a claim.
+\item \textbf{Variant select} — choose the resume variant matching the dominant hiring objective.
+\item \textbf{Tailor + cover letter} — resume tailoring = pick the variant, never rewrite experience.
+The cover letter carries the role-specific case (250--400 words, natural voice).
+\item \textbf{QA gate} — truth, JD-alignment, keyword coverage, human voice / no AI slop, formatting.
+\item \textbf{Table + Track} — one row per role; log to the learning-loop tracker.
+\end{itemize}
+
+\section{Search universe (AI-first)}
+Reference titles are a starting signal, not a boundary: the engine expands to adjacent and emerging
+titles and judges each by the JD and the profile.
+\begin{tabularx}{\linewidth}{@{}p{2.4cm} X@{}}
+\textbf{A. AI / Applied AI} & \cellcolor{lb}AI Analyst/Associate, Applied AI, GenAI Analyst, AI Product Analyst, AI Automation \\
+\textbf{E. AI / Tech Consulting} & \cellcolor{lb}AI Consultant, GenAI/Data\,\&\,AI Consultant, Digital Transformation Analyst, Associate Consultant \\
+\textbf{B. Data / Analytics} & Data/Business Analyst, BI, Product Analyst, Decision Science \\
+\textbf{D. Strategy / Founder's Office} & Founder's Office Associate, Strategy/BizOps Analyst, Growth \\
+\textbf{C. HR / People Analytics} & People/HR Analytics, Workforce Analytics, HR Reporting \\
+\end{tabularx}\\[3pt]
+{\small Tracks A and E are prioritized (AI is the stated career direction), but a role only scores
+high when real evidence supports it. Locations rank: India-Remote $>$ Coimbatore $>$ Chennai / Bengaluru $>$ other.}
+
+\section{Truthfulness architecture}
+The guardrail against AI-first becoming AI-fiction is an explicit evidence inventory
+(\texttt{ai-evidence.md}):
+\begin{itemize}
+\item \textbf{HAVE (foreground):} B.Tech AI/ML; TalentVector (sentence-transformer embeddings + Gemini
+Flash layer); LEARN-UP (patented NLP/ML); applied ML (XGBoost, SHAP, survival); CNN vision; daily AI
+tooling (Claude Code, Gemini, Copilot, Cursor); N8N / Power Automate automation; MBA business layer.
+\item \textbf{GAP (never claim):} production RAG, agentic systems in industry, LLM fine-tuning, MLOps
+at scale, years of pro AI engineering, delivered client consulting.
+\end{itemize}
+Live proof from the test run: an Accenture ``Agentic AI Analyst'' role (right band) was labelled
+STRETCH, not a fit, because its must-haves (RAG, LLM fine-tuning, LangGraph, multi-agent orchestration)
+sit squarely in the GAP column. The engine refused to dress it up.
+
+\section{Resume architecture}
+One master, four positioning variants. Variants differ only in the summary and emphasis; every fact
+is identical and taken verbatim from the master. The candidate's experience is never reworded.
+\begin{tabularx}{\linewidth}{@{}p{4.3cm} X@{}}
+\texttt{master\_prathikkshaa} & Canonical, faithful to her own resume (source of truth) \\
+\texttt{variant\_ai\_consulting} & \cellcolor{lb}AI / Applied AI, AI \& Tech Consulting \\
+\texttt{variant\_data\_ai} & Data / Analytics / BI, applied ML \\
+\texttt{variant\_strategy\_founders} & Strategy / Founder's Office / BizOps \\
+\texttt{variant\_hr\_people} & HR / People Analytics \\
+\end{tabularx}\\[3pt]
+{\small Per role: copy the chosen variant to \texttt{Company\_Role\_Resume}, compile, pair with a
+tailored \texttt{Company\_Role\_Cover\_Letter}. Predictable names, no \texttt{final\_v7\_latest}.}
+
+\section{Fit scoring model}
+\begin{tabularx}{\linewidth}{@{}X r X r@{}}
+Core skill match & 25\% & Technical (tool/stack) match & 10\% \\
+Experience / seniority match & 20\% & Business / domain match & 10\% \\
+Education match & 10\% & Location / eligibility & 5\% \\
+Responsibility match & 15\% & Career relevance (AI direction) & 5\% \\
+\end{tabularx}\\[2pt]
+{\small Bands: 90+ Exceptional, 80--89 Strong, 70--79 Good, 60--69 Stretch, $<$60 usually skip.
+Labels (always shown): \textbf{REALISTIC} / \textbf{STRONG} / \textbf{STRETCH} \textemdash{} a stretch
+is never disguised as a strong fit. Score ranks; it is not fake precision.}
+
+\section{Outputs}
+\begin{itemize}
+\item A \textbf{search summary with real counts} (sites visited, found, deduped, screened, shortlisted).
+Never a fabricated ``100+''.
+\item An \textbf{application table}: Priority, Company, Role, Track, Location, Fit (score+label),
+Why It Fits, Key Gap, Official URL, Resume, Cover Letter, Status \textemdash{} so Job $\rightarrow$
+Apply URL $\rightarrow$ Resume $\rightarrow$ Cover Letter is one glance.
+\item A \textbf{learning-loop tracker} (\texttt{job\_search\_tracker.csv}): fit, label, variant, gap,
+skills requested/missing, stage, outcome \textemdash{} to learn over time which tracks, variants, and
+score ranges actually convert.
+\end{itemize}
+
+\section{How to run}
+\begin{itemize}
+\item \texttt{/scrape} \textemdash{} runs the full pipeline and returns the summary + table, then
+prepares tailored packages autonomously for the fit roles (truth-only, correct variant), stopping only
+for eligibility blockers.
+\item \texttt{/apply <role>} \textemdash{} prepares a single role's package (variant select + cover
+letter + QA + compile).
+\item The candidate reviews and submits. Nothing is sent automatically.
+\end{itemize}
+
+\section{Components}
+\begin{tabularx}{\linewidth}{@{}p{6.6cm} X@{}}
+\texttt{.claude/skills/job-scraper/SKILL.md} & Pipeline orchestration \\
+\texttt{\quad search-queries.md} & 5-track universe, locations, dedupe/freshness \\
+\texttt{\quad fit-scoring.md} & Eligibility, evidence map, score, labels \\
+\texttt{\quad ai-evidence.md} & Real AI evidence vs gaps (truth anchor) \\
+\texttt{cv/master + 4 variants} & Resume architecture \\
+\texttt{.claude/commands/apply.md} & Variant select, QA, naming \\
+\texttt{job\_search\_tracker.csv} & Learning loop \\
+\end{tabularx}
+
+\section{Known limits (stated honestly)}
+\begin{itemize}
+\item \textbf{Career-site breadth.} JS-gated ATS pages (Workday, Greenhouse, Lever) resist automated
+reading, and web search is rate-limited and US-region. Real per-run coverage is often dozens of
+employers, not 100+. The engine reports the true number and never inflates it.
+\item \textbf{Learning loop needs data.} Conversion insights improve only as real outcomes
+(rejections, interviews, offers) are logged back into the tracker.
+\item \textbf{The market is what it is.} For AI titles in India, many postings are senior ML
+engineering; the honest realistic surface for this profile is applied-AI / AI-consulting / founder's-office roles.
+\end{itemize}
+
+\vspace{8pt}
+\begin{center}{\color{gray}\small The objective is not to maximize applications. It is to maximize the
+probability that each application is worth submitting.}\end{center}
+\end{document}

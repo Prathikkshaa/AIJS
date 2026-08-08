@@ -1,5 +1,10 @@
 # Job Evaluation Framework
 
+> **Engine v2:** the authoritative scoring model, eligibility gate (hard-blocker vs learnable-gap),
+> YOE 3-signal rule, evidence map, and REALISTIC/STRONG/STRETCH labels now live in
+> `.claude/skills/job-scraper/fit-scoring.md`, grounded in `ai-evidence.md`. Use those for the
+> weighted 8-dimension score and variant selection. The dimensions below remain valid context.
+
 <!-- SETUP: Skill match areas and career goals are personalized by running /setup -->
 
 ## Scoring Dimensions
