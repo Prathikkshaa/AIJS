@@ -1,108 +1,92 @@
 ---
 name: job-scraper
 description: >
-  Searches Indian job listings (LinkedIn public API + company career pages) for positions
-  matching Prathikkshaa's four tracks. Deduplicates across runs and ranks by fit.
+  Autonomous Job Intelligence engine for Prathikkshaa. Discovers roles broadly (LinkedIn +
+  official career pages) across five AI-first tracks, understands each JD, screens eligibility,
+  scores fit, maps evidence, and returns an action-ready application table. Dedupes across runs.
   Triggers on: job scrape, find jobs, search jobs, new jobs, job search, scrape jobs, /scrape
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(cd .agents *), Bash(bun run *), WebFetch, WebSearch, Agent, AskUserQuestion
 ---
 
-# Job Scraper (India)
+# Autonomous Job Intelligence Engine (India)
 
-Searches jobs for **Prathikkshaa R** across four tracks and three cities + remote, using the
-`linkedin-search` CLI as the primary engine and company career pages as a high-signal supplement.
+Discovers and evaluates roles for **Prathikkshaa R**, then prepares truthful, ready-to-submit
+packages. **The candidate always submits; this engine never auto-submits.** Truth is absolute: never
+invent experience, skills, titles, employers, certifications, metrics, tools, or responsibilities.
+Make real experience look relevant; never manufacture relevance.
 
-## Invocation
+Config: [search-queries.md](search-queries.md) (5-track universe, locations, dedupe/freshness) ·
+[fit-scoring.md](fit-scoring.md) (eligibility, evidence map, 8-dim score, labels) ·
+[ai-evidence.md](ai-evidence.md) (real AI evidence vs gaps) · resume variants in `cv/`.
 
-- "Find new jobs" / "Scrape for jobs" / "Any new roles?" / "/scrape"
-- Optional focus argument: `/scrape people analytics`, `/scrape bengaluru`, `/scrape startup`, `/scrape broad`
+## Pipeline
+`Discover → Understand JD → Classify → Eligibility → Fit → Evidence Map → Variant Select → (/apply: Tailor → Cover Letter → QA) → Table → Track`
 
----
+### Stage 0 — Load state
+Read `job_scraper/seen_jobs.json` (create `{"seen":{}}` if missing) and `job_search_tracker.csv`.
 
-## Execution Steps
+### Stage 1 — Discover (broad before selective)
+- Run the LinkedIn CLI (search-queries.md) across the selected tracks × locations, incl. remote &
+  hybrid passes. Default focus: Tracks **A + E** (AI, AI-Consulting) + **B** (Data), plus **C/D**
+  when the run allows; `broad` = all five. Expand adjacent/emerging titles, don't just search the
+  literal reference titles.
+- **Beyond LinkedIn:** for promising companies, WebSearch/WebFetch the **official careers/ATS page**
+  and capture the official application URL. For any aggregator hit, try to find the official posting.
+- Build a broad pool first; don't stop at 10–20. Keep LinkedIn volume reasonable; back off on errors.
 
-### Step 0: Load State & Config
-1. Read `job_scraper/seen_jobs.json` (create `{"seen": {}}` if missing).
-2. Read `job_search_tracker.csv` for already-applied company+role pairs.
-3. Read `search-queries.md` (this directory) for the track queries and locations.
-4. If the focus argument names a track/city/theme, select the matching subset. Default (no focus):
-   run **Track 1 + Track 3** across all locations plus **Track 4 Remote** (a balanced default —
-   strongest track + high-volume backup + the stretch roles). `broad` runs everything.
+### Stage 2 — Understand each JD
+Fetch detail (`... detail <id> --format plain` or WebFetch the official page). Extract: exact title,
+company, location, remote/hybrid/onsite, employment type, required & preferred experience, education,
+required & preferred skills, responsibilities, tools, certs, eligibility restrictions, deadline,
+salary, official URL. Read what the employer wants the person to *do* — not just keywords.
 
-### Step 1: Search via LinkedIn CLI
-Run searches from the `.agents` directory. **Keep volume low** — run sequentially, cap with `--limit`:
+### Stage 3 — Classify
+Tag one or more tracks (AI/Applied AI · AI Consulting · Data/Analytics · HR/People Analytics ·
+Strategy/Founder's Office · Technology/Business Consulting · Product/Growth · Other) by
+responsibilities, not title.
 
-```bash
-cd .agents
-bun run skills/linkedin-search/cli/src/cli.ts search -q "<query>" -l "<location>" --jobage 14 --limit 15 --format json
-```
+### Stage 4 — Eligibility (fit-scoring.md §1)
+Apply hard-blocker vs soft-preference and the YOE 3-signal rule. Mark clear hard blockers
+`INELIGIBLE` with a reason and do **not** prepare an application (e.g. PwD-only programs, mandatory
+5+ yrs, foreign-residence remote).
 
-- Iterate the selected tracks' queries × the locations from `search-queries.md`.
-- For Remote queries, add `--remote remote`. For city hybrid coverage, add `--remote hybrid`.
-- Parse the JSON array (id, title, company, location, date, url) from each run.
-- If a run errors (rate-limit/JSON on stderr), back off and continue with the next query — do not hammer.
+### Stage 5 — Fit score + label (fit-scoring.md §3–4)
+8-dimension weighted score (rank, not fake precision) + REALISTIC / STRONG / STRETCH. AI (A/E) roles
+get priority within ties, only when evidence supports it.
 
-### Step 2: Company Career Pages
-Read `target-companies.md`. For each company (respect any focus filter), run one targeted
-`WebSearch` against its careers page using the patterns in `search-queries.md`. `WebFetch` only the
-promising hits to confirm title, location, and that the role is open. This is lower-volume, higher-signal.
+### Stage 6 — Evidence map (fit-scoring.md §2)
+Per shortlisted role, map key JD requirements to real evidence (Strong / Partial / Learnable / Material
+gap), grounded in ai-evidence.md and the master resume. Never convert a missing skill into a claim.
 
-### Step 3: Fetch Detail (selective)
-For high-potential LinkedIn hits, get the full posting:
-```bash
-bun run skills/linkedin-search/cli/src/cli.ts detail <id> --format plain
-```
-Don't fetch detail for every result — pre-filter on title/company first.
+### Stage 7 — Variant select
+Pick the resume variant matching the dominant hiring objective:
+`variant_ai_consulting` · `variant_data_ai` · `variant_hr_people` · `variant_strategy_founders`
+(all in `cv/`, built from `master_prathikkshaa.tex`). Don't create a 5th unless truly needed.
 
-### Step 4: Quick Fit Assessment + Track Tag
-For each new job, assign:
-- **Track:** which of the four it belongs to (People/HR-Analytics, HR-Tech/Product, Data/BI, Founder's-Office/BizOps).
-- **Fit:** High (core skills + strong-track), Medium (adjacent), Low (significant gaps).
-- **Mode/City:** Remote / Hybrid / Onsite + city.
-- **Seniority:** entry / junior / associate / analyst = in-band. Senior/lead/principal/manager+ = **stretch** — keep visible but tag `[STRETCH — senior]` and rank below in-band roles. Never drop silently; she may still want to see them.
-Apply the track priority from `search-queries.md` when ranking ties: Track 1 > Track 2 > Track 4 > Track 3
-for *differentiation*, but a High-fit Track 3 role still outranks a Low-fit Track 1 role. Fit first, then track.
+### Stage 8 — Store & dedupe
+Add every fetched role to `seen_jobs.json` with track, city/mode, seniority, fit, official URL,
+status. Dedupe by company+title+id+location+URL; the official posting wins. Present only roles not
+already seen/applied.
 
-### Step 5: Deduplicate & Store
-Add every fetched job (new or skipped) to `seen_jobs.json`:
-```json
-{ "seen": { "<url_or_company_title_key>": {
-  "title": "...", "company": "...", "url": "...", "location": "...",
-  "track": "...", "mode": "...", "first_seen": "YYYY-MM-DD",
-  "fit": "high/medium/low", "status": "new/skipped/evaluated" } } }
-```
-Present only jobs NOT already in `seen_jobs.json` or the tracker.
+## Output — search summary + table (real numbers only)
+First a short **search summary with REAL counts** (career sites/portals actually visited, postings
+found, after dedupe, after eligibility, shortlisted, and per-track counts). Never fabricate counts;
+if only N sites were reachable, say N.
 
-### Step 6: Present Results
-Sort by fit (High first), then by track priority. Group under track headers:
+Then the **application table**, one row per recommended role, ranked by fit then AI-priority then
+convenience:
 
-```
-## New Job Matches — YYYY-MM-DD
+| Priority | Company | Role | Track | Location/Mode | Fit (score+label) | Why It Fits | Key Gap | Official URL | Resume | Cover Letter | Status |
 
-Found X new roles (Y high, Z medium). Tracks: N1 People-Analytics · N2 HR-Tech · N3 Data/BI · N4 Founder's-Office
+- `Resume` = the chosen variant PDF; `Cover Letter` = the generated letter (after /apply); make
+  Job → Apply URL → Resume → Cover Letter obvious in one glance.
+- If no official URL was found, show the source and mark `Official URL unavailable` (never invent one).
 
-### 🟢 People / HR Analytics
-| # | Fit | Title | Company | City / Mode | Posted | Link |
-|---|-----|-------|---------|-------------|--------|------|
-| 1 | High | ... | ... | Bengaluru / Hybrid | ... | [Link](...) |
+## Then
+Per the saved workflow preference ([[scrape-apply-autonomous]]): after showing the table, prepare
+tailored packages **autonomously** for the fit roles via `/apply` (truth-only, resume preserved,
+correct variant), stopping only for eligibility blockers. Never auto-submit to an employer.
 
-(repeat per track that has results)
-
-### High-match highlights
-For each High-fit job: 2-3 bullets — why it matches, key requirements to verify, any red flags.
-```
-Then ask: "Want me to evaluate any in detail? Give me the number(s)." Picking a number runs the
-`job-application-assistant` fit evaluation, then `/apply` if approved.
-
-### Step 7: Update Tracker (optional)
-If the user decides to apply, append a row to `job_search_tracker.csv` (set `source` to `linkedin` or `career-page`).
-
----
-
-## Important Rules
-1. **Never fabricate postings.** Only present jobs returned by the CLI or found via real WebSearch/WebFetch.
-2. **Respect deduplication.** Always check `seen_jobs.json` AND `job_search_tracker.csv`.
-3. **Show everything, tag everything.** No hard location filter — but label each role's city + mode so the user can weigh convenience. Flag roles that require relocation only as a note, not a filter.
-4. **Only open positions.** Drop expired/closed postings.
-5. **Keep LinkedIn volume low.** Sequential runs, `--limit`, back off on rate-limit. Personal use only (ToS).
-6. **Company pages are worth the effort.** They're the user's highest-rated source — don't skip Step 2.
+## Rules
+Never fabricate postings or counts · respect dedupe · show everything but label it · only open roles ·
+keep LinkedIn volume low (personal use, ToS) · official employer URL preferred.
